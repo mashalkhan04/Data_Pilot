@@ -2,8 +2,9 @@
 
 **Ask your business data questions in plain English.** DataPilot is a text-to-SQL agent built with LangGraph and a Groq-hosted open-weight LLM (`openai/gpt-oss-120b` by default). You type a question like *"Which store grew most from Q1 to Q2?"* and get back a correct **answer table**, an automatic **chart**, a **two-sentence explanation** and the **SQL** that was used, so every answer can be checked. It reads the table structure, writes SQL, checks that SQL with code, runs it on a **read-only** database, fixes its own query if it fails (up to 3 retries), and **refuses** questions that are unsafe or can't be answered from the data. Built by Mashal Khan for the PSEB DEPLOY AI Bootcamp (final project).
 
-> **Screenshot:** _add `docs/screenshot.png` here after running the app_
-> `![DataPilot screenshot](docs/screenshot.png)`
+![DataPilot answering a question about an uploaded Excel file](docs/screenshot.png)
+
+*DataPilot answering a question about an uploaded Excel file: explanation, big-number card, result table and "Show SQL".*
 
 ## How it works
 
