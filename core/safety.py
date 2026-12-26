@@ -46,7 +46,7 @@ def check_sql(sql: str, max_rows: int = MAX_ROWS) -> SafetyResult:
 
     first_word = text.split(None, 1)[0].lower()
     if first_word in BLOCKED_KEYWORDS:
-        return SafetyResult(False, text, f"{first_word.upper()} is not allowed: DataPilot is read-only.")
+        return SafetyResult(False, text, f"{first_word.upper()} statements are not allowed.")
 
     try:
         statements = [s for s in sqlglot.parse(text, read="sqlite") if s is not None]
