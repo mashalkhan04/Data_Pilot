@@ -1,0 +1,9 @@
+.env
+.venv/
+.git/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+uploads/
+CLAUDE (2).md

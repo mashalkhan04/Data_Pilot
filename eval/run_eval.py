@@ -29,6 +29,7 @@ EVAL_DIR = Path(__file__).resolve().parent
 GOLDEN = EVAL_DIR / "golden.json"
 RUNS_DIR = EVAL_DIR / "runs"
 RESULTS_MD = EVAL_DIR / "results.md"
+README = ROOT / "README.md"
 
 EXPERIMENTS = {
     "default": {"max_retries": 3, "sample_rows": 3, "label": "Default (3 retries, 3 sample rows)"},
@@ -220,8 +221,22 @@ def write_report() -> None:
             lines.append(f"| {d['id']} | {d['type']} | {d['question']} | {d['status']} | "
                          f"{'yes' if d['correct'] else 'NO'} | {d['retries']} | {d['latency_s']} |")
         lines.append("")
-    RESULTS_MD.write_text("\n".join(lines), encoding="utf-8")
+    RESULTS_MD.write_text("\n".join(lines), encoding="utf-8", newline="\n")
     print(f"\nWrote {RESULTS_MD}")
+    update_readme([l for l in lines if l.startswith("|")][: 2 + len(EXPERIMENTS)])
+
+
+def update_readme(table: list[str]) -> None:
+    """Copy the summary table into README.md between the RESULTS markers."""
+    if not README.exists():
+        return
+    text = README.read_text(encoding="utf-8")
+    start, end = "<!-- RESULTS:START -->", "<!-- RESULTS:END -->"
+    if start in text and end in text:
+        before, rest = text.split(start, 1)
+        after = rest.split(end, 1)[1]
+        README.write_text(before + start + "\n" + "\n".join(table) + "\n" + end + after, encoding="utf-8", newline="\n")
+        print(f"Updated results table in {README}")
 
 
 def main() -> None:

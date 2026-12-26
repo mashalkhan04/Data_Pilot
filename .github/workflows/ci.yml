@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install requirements
+        run: pip install -r requirements.txt
+      - name: Generate sample data
+        run: python data/generate_data.py
+      - name: Run tests (no API key needed - the LLM is mocked)
+        run: pytest -q
