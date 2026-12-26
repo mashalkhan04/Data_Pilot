@@ -1,0 +1,25 @@
+product_id,product_name,category,unit_price
+1,Basmati Rice 5kg,Rice & Grains,2400.0
+2,Sella Rice 5kg,Rice & Grains,2100.0
+3,Wheat Flour 10kg,Rice & Grains,1500.0
+4,Daal Chana 1kg,Rice & Grains,380.0
+5,Cooking Oil 5L,Cooking Oil,2650.0
+6,Banaspati Ghee 1kg,Cooking Oil,560.0
+7,Canola Oil 3L,Cooking Oil,1750.0
+8,Sunflower Oil 1L,Cooking Oil,590.0
+9,Tea 950g,Tea & Beverages,1650.0
+10,Green Tea 30 Bags,Tea & Beverages,320.0
+11,Instant Coffee 100g,Tea & Beverages,950.0
+12,Rooh Afza 800ml,Tea & Beverages,480.0
+13,Red Chilli Powder 200g,Spices,260.0
+14,Turmeric Powder 200g,Spices,210.0
+15,Garam Masala 100g,Spices,230.0
+16,Biryani Masala 50g,Spices,120.0
+17,Milk 1L,Dairy,220.0
+18,Yogurt 1kg,Dairy,260.0
+19,Butter 200g,Dairy,480.0
+20,Cheese Slices 200g,Dairy,650.0
+21,Potato Chips 100g,Snacks,100.0
+22,Nimko 200g,Snacks,180.0
+23,Biscuits Family Pack,Snacks,240.0
+24,Chocolate Bar 50g,Snacks,150.0
