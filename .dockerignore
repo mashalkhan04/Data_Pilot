@@ -6,4 +6,3 @@ __pycache__/
 .pytest_cache/
 *.db
 uploads/
-CLAUDE (2).md
