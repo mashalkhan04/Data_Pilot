@@ -24,7 +24,7 @@
 
 ## 5. Proof (45 s)
 
-Open `eval/results.md`. "I tested it on 25 questions with answers computed by pandas, not by hand: 6 easy, 8 medium, 6 hard, 3 that must be refused, 2 that must be blocked." Read out the real accuracy, refusal and safety numbers. Then pick one experiment: "When I switched off self-correction (`--no-retry`), accuracy went from X to Y, so I kept the retries." (Use the real numbers from the table, even if they are not perfect.)
+Open `eval/results.md`. "I tested it on 25 questions with answers computed by pandas, not by hand: 6 easy, 8 medium, 6 hard, 3 that must be refused, 2 that must be blocked." "It got 20 out of 20 answerable questions right, refused all 3 impossible questions and blocked both unsafe requests: 2 out of 2." Then one experiment: "I also tested switching off self-correction with `--no-retry`. Accuracy stayed at 20 out of 20, because this model got every query right the first time. So honestly, my test set was too easy to show the benefit of retries. I kept them as a safety net, my unit tests prove they work, and a harder test set is my next step." (Being honest about this impresses examiners more than an unexplained perfect score.)
 
 ## 6. Close (30 s)
 

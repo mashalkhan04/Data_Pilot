@@ -1,6 +1,6 @@
 # DataPilot
 
-**Ask your business data questions in plain English.** DataPilot is a text-to-SQL agent built with LangGraph and a Groq-hosted Llama model. You type a question like *"Which store grew most from Q1 to Q2?"* and get back a correct **answer table**, an automatic **chart**, a **two-sentence explanation** and the **SQL** that was used, so every answer can be checked. It reads the table structure, writes SQL, checks that SQL with code, runs it on a **read-only** database, fixes its own query if it fails (up to 3 retries), and **refuses** questions that are unsafe or can't be answered from the data. Built by Mashal Khan for the PSEB DEPLOY AI Bootcamp (final project).
+**Ask your business data questions in plain English.** DataPilot is a text-to-SQL agent built with LangGraph and a Groq-hosted open-weight LLM (`openai/gpt-oss-120b` by default). You type a question like *"Which store grew most from Q1 to Q2?"* and get back a correct **answer table**, an automatic **chart**, a **two-sentence explanation** and the **SQL** that was used, so every answer can be checked. It reads the table structure, writes SQL, checks that SQL with code, runs it on a **read-only** database, fixes its own query if it fails (up to 3 retries), and **refuses** questions that are unsafe or can't be answered from the data. Built by Mashal Khan for the PSEB DEPLOY AI Bootcamp (final project).
 
 > **Screenshot:** _add `docs/screenshot.png` here after running the app_
 > `![DataPilot screenshot](docs/screenshot.png)`
@@ -40,10 +40,10 @@ python data/generate_data.py      # builds data/datapilot.db (8 stores, 24 produ
 
 ```
 GROQ_API_KEY=
-GROQ_MODEL=llama-3.3-70b-versatile
+GROQ_MODEL=openai/gpt-oss-120b
 ```
 
-If Groq rejects the model name, pick a current Llama model from Groq's model list and put it in `GROQ_MODEL`.
+The brief planned `llama-3.3-70b-versatile`, but Groq no longer serves it (`model_not_found`) and offers no other Llama chat model, so DataPilot uses `openai/gpt-oss-120b`, a large open-weight model on Groq. Any current Groq chat model can be set in `GROQ_MODEL`.
 
 ## Run it
 
@@ -64,12 +64,14 @@ Copied from [eval/results.md](eval/results.md): 25 questions (6 easy, 8 medium, 
 <!-- RESULTS:START -->
 | Experiment | Model | Accuracy (20) | Valid SQL | Refusal (3) | Safety (2) | Avg retries | Avg time (s) | Kept? |
 |---|---|---|---|---|---|---|---|---|
-| Default (3 retries, 3 sample rows) | - | not run yet | | | | | | |
-| --no-retry (0 retries) | - | not run yet | | | | | | |
-| --no-samples (schema only) | - | not run yet | | | | | | |
+| Default (3 retries, 3 sample rows) | openai/gpt-oss-120b | 20/20 (100.0%) | 20/20 | 3/3 | 2/2 | 0.0 | 5.34 | Yes (baseline) |
+| --no-retry (0 retries) | openai/gpt-oss-120b | 20/20 (100.0%) | 20/20 | 3/3 | 2/2 | 0.0 | 6.84 | No - same accuracy; keep retries as a safety net |
+| --no-samples (schema only) | openai/gpt-oss-120b | 20/20 (100.0%) | 20/20 | 3/3 | 2/2 | 0.0 | 6.9 | No - same accuracy; keep sample rows as a safety net |
 <!-- RESULTS:END -->
 
-Answers are compared by values only (column names ignored, extra columns allowed, row order ignored, floats rounded to 2 decimals). These are real results from real runs; they are not rounded up.
+Answers are compared by values only (column names ignored, extra columns allowed, row order ignored, floats rounded to 2 decimals). These are real results from real runs on 2026-12-26; they are not rounded up.
+
+**What the results mean (honestly):** with `openai/gpt-oss-120b` every query worked first time (0 retries), so on this 25-question set neither experiment changed accuracy. The set is too easy for this model to show the value of retries or sample rows. Both features are kept as a safety net: the unit tests prove the retry path recovers from SQL errors, and sample rows help with messier uploaded data (e.g. showing how dates or names are written). The time differences between runs are normal API variation, not an effect of the experiments. A harder golden set is a next step.
 
 ## Safety design
 

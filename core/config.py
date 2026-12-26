@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
 
-GROQ_MODEL: str = os.getenv("GROQ_MODEL") or "llama-3.3-70b-versatile"
+GROQ_MODEL: str = os.getenv("GROQ_MODEL") or "openai/gpt-oss-120b"
 DEFAULT_DB_PATH: str = str(ROOT / "data" / "datapilot.db")
 UPLOAD_DIR: Path = ROOT / "uploads"
 MAX_ROWS: int = 1000
